@@ -1,0 +1,564 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color scheme to match emerald green Islamic design brief */
+  --background: #ffffff;
+  --foreground: #374151;
+  --card: #f1f5f9;
+  --card-foreground: #059669;
+  --popover: #ffffff;
+  --popover-foreground: #374151;
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --secondary: #34d399;
+  --secondary-foreground: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #374151;
+  --accent: #34d399;
+  --accent-foreground: #ffffff;
+  --destructive: #be123c;
+  --destructive-foreground: #ffffff;
+  --border: #d1d5db;
+  --input: #f1f5f9;
+  --ring: rgba(5, 150, 105, 0.5);
+  --chart-1: #059669;
+  --chart-2: #34d399;
+  --chart-3: #f1f5f9;
+  --chart-4: #374151;
+  --chart-5: #d1d5db;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #374151;
+  --sidebar-primary: #f1f5f9;
+  --sidebar-primary-foreground: #059669;
+  --sidebar-accent: #34d399;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: rgba(5, 150, 105, 0.3);
+}
+
+.dark {
+  --background: #1f2937;
+  --foreground: #f9fafb;
+  --card: #374151;
+  --card-foreground: #34d399;
+  --popover: #1f2937;
+  --popover-foreground: #f9fafb;
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --secondary: #34d399;
+  --secondary-foreground: #ffffff;
+  --muted: #374151;
+  --muted-foreground: #9ca3af;
+  --accent: #34d399;
+  --accent-foreground: #ffffff;
+  --destructive: #be123c;
+  --destructive-foreground: #ffffff;
+  --border: #4b5563;
+  --input: #374151;
+  --ring: rgba(5, 150, 105, 0.5);
+  --chart-1: #34d399;
+  --chart-2: #059669;
+  --chart-3: #f9fafb;
+  --chart-4: #9ca3af;
+  --chart-5: #4b5563;
+  --sidebar: #374151;
+  --sidebar-foreground: #f9fafb;
+  --sidebar-primary: #059669;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #34d399;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4b5563;
+  --sidebar-ring: rgba(5, 150, 105, 0.3);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  /* Removing invalid font-amiri reference and keeping only uthmanic */
+  --font-uthmanic: var(--font-uthmanic);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added Islamic geometric pattern styles */
+.geometric-pattern {
+  background-image: radial-gradient(circle at 25% 25%, rgba(5, 150, 105, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(52, 211, 153, 0.1) 0%, transparent 50%);
+  background-size: 60px 60px;
+}
+
+.islamic-border {
+  border-image: linear-gradient(45deg, #059669, #34d399, #059669) 1;
+}
+
+/* Adding new visual enhancement styles */
+.floating-orb {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.8), rgba(255, 215, 0, 0.3));
+  border-radius: 50%;
+  filter: blur(1px);
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-orb-2 {
+  background: radial-gradient(circle at 70% 70%, rgba(5, 150, 105, 0.6), rgba(5, 150, 105, 0.2));
+  border-radius: 50%;
+  filter: blur(0.5px);
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+.sacred-geometry {
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(255, 215, 0, 0.1),
+    transparent,
+    rgba(5, 150, 105, 0.1),
+    transparent
+  );
+  border-radius: 50%;
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.divine-light {
+  background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.3) 0%, rgba(255, 215, 0, 0.1) 40%, transparent 70%);
+  filter: blur(2px);
+}
+
+.mathematical-grid {
+  background-image: linear-gradient(rgba(5, 150, 105, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 150, 105, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+
+/* Add custom animations for rotating honeycomb shapes */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Added pulse animation for yellow circles */
+@keyframes pulse-slow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.25;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 25s linear infinite;
+}
+
+/* Added pulse animation class */
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+.delay-1500 {
+  animation-delay: 1.5s;
+}
+
+.opacity-8 {
+  opacity: 0.08;
+}
+
+/* Adding honey drip animation for Arabic word */
+@keyframes honey-shimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes honey-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 8px rgba(217, 119, 6, 0.3), 0 0 15px rgba(217, 119, 6, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(217, 119, 6, 0.5), 0 0 25px rgba(217, 119, 6, 0.3);
+  }
+}
+
+.honey-text {
+  display: inline-block;
+  position: relative;
+  animation: honey-shimmer 3s linear infinite, honey-glow 3s ease-in-out infinite;
+  background: linear-gradient(90deg, #d97706 0%, #f59e0b 25%, #fbbf24 50%, #f59e0b 75%, #d97706 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+/* Honey Bubble Background Animation Container*/
+.honey-bg-animation {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Honey bubble elements */
+.honey-bg-animation .honey-bubble-1 {
+  position: absolute;
+  bottom: -50px;
+  left: 15%;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.6), rgba(217, 119, 6, 0.3));
+  border-radius: 50%;
+  animation: honey-bubble-rise 8s ease-in-out infinite, honey-bubble-sway 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3), 0 0 15px rgba(217, 119, 6, 0.2);
+}
+
+/*Honey Corner Decoration Glow*/
+.honey-corner-decoration::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.15), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+.honey-corner-decoration::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.12), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.75;
+}
+
+/*Animation for global structure */
+/* Adding twinkle animation for star-like sparkles */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.4; /* Increased from 0.2 to 0.4 for better visibility */
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+
+/* for surah al-kawthar */
+/* Create a perfect decagon shape */
+.clip-decagon {
+  clip-path: polygon(
+    50% 0%,
+    80.9% 10.9%,
+    100% 38.2%,
+    100% 61.8%,
+    80.9% 89.1%,
+    50% 100%,
+    19.1% 89.1%,
+    0% 61.8%,
+    0% 38.2%,
+    19.1% 10.9%
+  );
+}
+
+/* Create a animating background */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-25px);
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+
+/* Create a glowing emerald text  */
+.emerald-text {
+  /* Gradient fill */
+  background: linear-gradient(90deg, #10b981, #22c55e);
+
+  /* Standard background-clip property for validation */
+  background-clip: text;
+  -webkit-background-clip: text; /* WebKit support */
+  -webkit-text-fill-color: transparent;
+
+  font-weight: 700;
+  font-size: 2.2rem; /* adjust as needed */
+  position: relative;
+
+  /* Subtle drop shadow for depth */
+  text-shadow: 
+    1px 1px 2px rgba(0, 0, 0, 0.2),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Optional: Emboss / layered effect using pseudo-element */
+.emerald-text::after {
+  content: attr(data-text); /* duplicate the text */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #065f46, #10b981);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+  z-index: -1; /* behind main text */
+}
+
+/* Create a animating background for the Surah Al-kawthar (part 2 article ) */
+@layer utilities {
+  .animate-float-slow-1 {
+    animation: float-diagonal-1 25s ease-in-out infinite;
+  }
+
+  .animate-float-slow-2 {
+    animation: float-diagonal-2 30s ease-in-out infinite;
+  }
+
+  .animate-float-slow-3 {
+    animation: float-vertical-1 20s ease-in-out infinite;
+  }
+
+  .animate-float-slow-4 {
+    animation: float-horizontal-1 28s ease-in-out infinite;
+  }
+
+  .animate-float-slow-5 {
+    animation: float-diagonal-3 22s ease-in-out infinite;
+  }
+
+  .animate-float-slow-6 {
+    animation: float-vertical-2 26s ease-in-out infinite;
+  }
+
+  .animate-float-slow-7 {
+    animation: float-horizontal-2 24s ease-in-out infinite;
+  }
+
+  .animate-float-slow-8 {
+    animation: float-diagonal-4 27s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-scale 8s ease-in-out infinite;
+  }
+
+  @keyframes float-diagonal-1 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(5deg) scale(1);
+    }
+    50% {
+      transform: translate(30px, 40px) rotate(5deg) scale(1.1);
+    }
+  }
+
+  @keyframes float-diagonal-2 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(2deg) scale(1);
+    }
+    50% {
+      transform: translate(-40px, 50px) rotate(3deg) scale(0.9);
+    }
+  }
+
+  @keyframes float-vertical-1 {
+    0%,
+    100% {
+      transform: translateY(0) rotate(4deg) scale(1);
+    }
+    50% {
+      transform: translateY(60px) rotate(5deg) scale(1.15);
+    }
+  }
+
+  @keyframes float-horizontal-1 {
+    0%,
+    100% {
+      transform: translateX(0) rotate(3deg) scale(1);
+    }
+    50% {
+      transform: translateX(50px) rotate(4deg) scale(0.95);
+    }
+  }
+
+  @keyframes float-diagonal-3 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(6deg) scale(1);
+    }
+    50% {
+      transform: translate(-35px, -45px) rotate(7deg) scale(1.05);
+    }
+  }
+
+  @keyframes float-vertical-2 {
+    0%,
+    100% {
+      transform: translateY(0) rotate(4deg) scale(1);
+    }
+    50% {
+      transform: translateY(-55px) rotate(5deg) scale(1.1);
+    }
+  }
+
+  @keyframes float-horizontal-2 {
+    0%,
+    100% {
+      transform: translateX(0) rotate(2deg) scale(1);
+    }
+    50% {
+      transform: translateX(-45px) rotate(3deg) scale(0.9);
+    }
+  }
+
+  @keyframes float-diagonal-4 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(5deg) scale(1);
+    }
+    50% {
+      transform: translate(40px, -50px) rotate(2deg) scale(1.08);
+    }
+  }
+
+  @keyframes pulse-scale {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.12;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.18;
+    }
+  }
+}
+
+
+
